@@ -324,3 +324,78 @@ Potential future enhancements include:
 - Deployment with a public live demo.
 
 ---
+## 🚧 Challenges Encountered and Solutions
+
+During the development of Community Connect, I encountered several challenges while setting up the frontend, backend, database, and connecting the different components of the application.
+
+### 1. Frontend Dependency Issues
+**Challenge:**  
+The application initially failed to start because React Router DOM was missing from the frontend dependencies.
+
+**Solution:**  
+Installed the required dependencies using npm:
+
+```bash
+npm install react-router-dom axios
+```
+
+### 2. Backend Module Import Errors
+**Challenge:**  
+The backend failed to start because of an incorrect folder reference when importing the profile controller. The code referenced `controller` instead of `controllers`.
+
+**Solution:**  
+Corrected the import path to point to the actual controllers directory.
+
+### 3. MongoDB Database Configuration
+**Challenge:**  
+Configuring the MongoDB connection and ensuring the backend could communicate with the database required careful setup.
+
+**Solution:**  
+Created a database connection file using Mongoose and configured the MongoDB connection string through environment variables.
+
+### 4. Frontend and Backend Integration
+**Challenge:**  
+Connecting the React frontend to the Express backend required correctly configuring API endpoints and HTTP requests.
+
+**Solution:**  
+Used Axios to manage API requests and created a centralized API service to communicate with the backend.
+
+### 5. User Authentication and Protected Routes
+**Challenge:**  
+Implementing user registration, login, authentication, and restricting access to certain pages required coordinating the frontend and backend.
+
+**Solution:**  
+Implemented password hashing with bcryptjs, JWT authentication, authentication middleware, and protected frontend routes.
+
+### 6. Application Configuration and Environment Variables
+**Challenge:**  
+Managing sensitive information such as database connection strings and authentication secrets required separating configuration from application code.
+
+**Solution:**  
+Used environment variables through a `.env` file and kept sensitive configuration out of source control.
+
+### 7. Deployment and Hosting
+**Challenges:**  
+Preparing the frontend and backend for deployment requires configuring separate hosting platforms, environment variables, API URLs, and communication between the deployed services.
+
+**Planned Solution:**
+- Deploy the React frontend using Vercel.
+- Deploy the Node.js and Express backend using Render.
+- Configure the production API URL in the frontend.
+- Configure environment variables on Render.
+- Configure CORS to allow requests from the deployed frontend.
+- Verify the MongoDB connection from the deployed backend.
+- Test authentication, posts, profiles, and comments on the live application.
+
+### Lessons Learned
+
+Through this project, I have improved my understanding of:
+
+- Building full-stack applications with React and Node.js.
+- Connecting frontend applications to REST APIs.
+- Working with MongoDB and Mongoose.
+- Implementing secure authentication using JWT.
+- Debugging dependency and module import errors.
+- Managing environment variables.
+- Preparing applications for production deployment.
+- Using Git and GitHub for project management.
